@@ -1,4 +1,3 @@
-import "./TitleCards.css";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { tmdbOptions } from "../../utils/config";
@@ -27,7 +26,7 @@ const TitleCards = ({
 
   useEffect(() => {
     fetch(
-      `https://api.themoviedb.org/3/movie/${category ? category : "now_playing"
+      `https://api.themoviedb.org/3/movie/${category === "trending" ? "popular" : category ? category : "now_playing"
       }?language=en-US&page=1`,
       tmdbOptions
     )
@@ -48,17 +47,18 @@ const TitleCards = ({
   }, [category]);
 
   return (
-    <div className="title-cards">
-      <h2>{title ? title : "Popular on Netflix"}</h2>
+    <div className="mt-[50px] mb-[30px]">
+      <h2 className="mb-2">{title ? title : "Popular on Netflix"}</h2>
 
-      <div className="card-list" ref={cardsRef}>
+      <div className="flex gap-2.5 overflow-x-scroll no-scrollbar" ref={cardsRef}>
         {apiData.map((card, index) => (
-          <Link to={`/player/${card.id}`} className="card" key={index}>
+          <Link to={`/player/${card.id}`} className="relative min-w-[240px]" key={index}>
             <img
               src={`https://image.tmdb.org/t/p/w500${card.backdrop_path}`}
               alt=""
+              className="w-[240px] rounded cursor-pointer"
             />
-            <p>{card.original_title}</p>
+            <p className="absolute bottom-2.5 right-2.5 text-white">{card.original_title}</p>
           </Link>
         ))}
       </div>
