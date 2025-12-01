@@ -4,7 +4,6 @@ import notification from "../../assets/bell_icon.svg";
 import profile from "../../assets/profile_img.png";
 import caret_icon from "../../assets/caret_icon.svg";
 
-import "./Navbar.css";
 import { useEffect, useRef } from "react";
 import { logout } from "../../firebase";
 
@@ -16,9 +15,9 @@ const Navbar = () => {
       if (!navRef.current) return;
 
       if (window.scrollY >= 80) {
-        navRef.current.classList.add("nav-dark");
+        navRef.current.classList.add("bg-[#141414]");
       } else {
-        navRef.current.classList.remove("nav-dark");
+        navRef.current.classList.remove("bg-[#141414]");
       }
     };
 
@@ -31,29 +30,29 @@ const Navbar = () => {
   }, []);
 
   return (
-    <div ref={navRef} className="navbar">
-      <div className="navbar-left">
-        <img src={logo} alt="" />
+    <div ref={navRef} className="w-full py-5 px-[6%] flex justify-between fixed text-sm text-[#e5e5e5] bg-gradient-to-b from-black/70 to-transparent z-10 transition-colors duration-300">
+      <div className="flex items-center gap-[50px]">
+        <img src={logo} alt="" className="w-[90px]" />
 
-        <ul>
-          <li>Home</li>
-          <li>Tv Shows</li>
-          <li>Movies</li>
-          <li>New & Popular</li>
-          <li>My List</li>
-          <li>Browse by Language</li>
+        <ul className="hidden md:flex gap-5 list-none">
+          <li className="cursor-pointer">Home</li>
+          <li className="cursor-pointer">Tv Shows</li>
+          <li className="cursor-pointer">Movies</li>
+          <li className="cursor-pointer">New & Popular</li>
+          <li className="cursor-pointer">My List</li>
+          <li className="cursor-pointer">Browse by Language</li>
         </ul>
       </div>
 
-      <div className="navbar-right">
-        <img src={search} alt="" className="icons" />
+      <div className="flex gap-5 items-center">
+        <img src={search} alt="" className="w-5 cursor-pointer" />
         <p>Children</p>
-        <img src={notification} alt="" className="icons" />
-        <div className="navbar-profile">
-          <img src={profile} alt="" className="profile" />
+        <img src={notification} alt="" className="w-5 cursor-pointer" />
+        <div className="flex items-center gap-2.5 cursor-pointer relative group">
+          <img src={profile} alt="" className="w-[35px] rounded" />
           <img src={caret_icon} alt="" />
-          <div className="dropdown">
-            <p onClick={() => logout()}>Sign Out of Netflix</p>
+          <div className="absolute top-full right-0 w-max bg-[#191919] py-[18px] px-[22px] rounded-sm underline z-10 hidden group-hover:block">
+            <p onClick={() => logout()} className="cursor-pointer text-[13px]">Sign Out of Netflix</p>
           </div>
         </div>
       </div>
